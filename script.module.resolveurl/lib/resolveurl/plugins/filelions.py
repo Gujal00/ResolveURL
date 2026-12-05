@@ -92,7 +92,7 @@ class FileLionsResolver(ResolveUrl):
             'vidhidepro.com', 'vidhidevip.com', 'e4xb5c2xnz.sbs', 'taylorplayer.com', 'ryderjet.com',
             'techradar.ink', 'anime7u.com', 'coolciima.online', 'gsfomqu.sbs', 'bingezove.com',
             'katomen.online', 'vidhide.fun', '6sfkrspw4u.sbs', 'dingtezuni.com', 'dinisglows.com',
-            'dintezuvio.com'
+            'dintezuvio.com', 'dhtpre.com'
         ]
         if host in dead_domains:
             host = 'callistanise.com'
