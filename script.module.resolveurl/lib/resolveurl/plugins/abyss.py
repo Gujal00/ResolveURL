@@ -28,10 +28,11 @@ from resolveurl.resolver import ResolveUrl, ResolverError
 
 class AbyssResolver(ResolveUrl):
     name = 'Abyss'
-    domains = ['abysscdn.com', 'hydraxcdn.biz', 'short.icu', 'embedplayabyss.top', 'abyssplayer.com']
+    domains = ['abysscdn.com', 'hydraxcdn.biz', 'short.icu', 'embedplayabyss.top', 'abyssplayer.com',
+               'mload.cam', 'mloadm.cam', 'playhydrax.com']
     pattern = (
-        r'(?://|\.)((?:abysscdn|hydraxcdn|short|embedplayabyss|abyssplayer)'
-        r'\.(?:com|biz|icu|top))'
+        r'(?://|\.)((?:abysscdn|hydraxcdn|short|embedplayabyss|abyssplayer|mloadm?|playhydrax)'
+        r'\.(?:com|biz|icu|top|cam))'
         r'(?:/\?v=|/player\.html\?v=|/)([0-9a-zA-Z_-]+)'
     )
 
