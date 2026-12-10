@@ -63,7 +63,7 @@ class VoeResolver(ResolveUrl):
         'jessicachoosemake.com', 'stevenfamilyedge.com', 'tracylocalschool.com', 'eugenemakedraw.com', 'johnfullwonder.com',
         'katherineschoolphone.com', 'jamesbornmain.com', 'jeremyparticipantanything.com', 'teresapoliticallearn.com', 'megankiddifference.com', 'claireguessthousand.com', 'derricknationtop.com',
         'jamespatterncamera.com', 'ashleyhardat.com', 'shanelocaldog.com', 'shannoncoldalready.com', 'susanexpectcare.com',
-        'arianathankspecial.com', 'caseyseemavoid.com', 'loritrainingstate.com'
+        'arianathankspecial.com', 'caseyseemavoid.com', 'loritrainingstate.com', 'juliaeachsomeone.com'
     ]
     domains += ['voeunblock{}.com'.format(x) for x in range(1, 11)]
     pattern = (
@@ -95,7 +95,7 @@ class VoeResolver(ResolveUrl):
         r'pamelachangemission|ellenpoliticalfollow|caseyimpactstation|matthewhotelscience|'
         r'jessicachoosemake|stevenfamilyedge|tracylocalschool|eugenemakedraw|johnfullwonder|'
         r'katherineschoolphone|jamesbornmain|jeremyparticipantanything|teresapoliticallearn|megankiddifference|claireguessthousand|derricknationtop|'
-        r'jamespatterncamera|ashleyhardat|shanelocaldog|shannoncoldalready|susanexpectcare|arianathankspecial|caseyseemavoid|loritrainingstate|'
+        r'jamespatterncamera|ashleyhardat|shanelocaldog|shannoncoldalready|susanexpectcare|arianathankspecial|caseyseemavoid|loritrainingstate|juliaeachsomeone|'
         r'(?:v-?o-?e)?(?:-?un-?bl[o0]?c?k\d{0,2})?(?:-?voe)?)\.(?:sx|com|net|cc|me|ru))/'
         r'(?:e/)?([0-9A-Za-z]+)'
     )
@@ -124,7 +124,7 @@ class VoeResolver(ResolveUrl):
             else:
                 raise ResolverError('No video found')
 
-        r = re.search(r'json">\["([^"]+)"]</script>\s*<script\s*src="([^"]+)', html)
+        r = re.search(r'json">\["([^"]+)"]</script>.*?<script\s*src="([^"]+)', html, re.DOTALL)
         if r:
             html2 = self.net.http_GET(urllib_parse.urljoin(web_url, r.group(2)), headers=headers).content
             repl = re.search(r"(\[(?:'\W{2}'[,\]]){1,9})", html2)
