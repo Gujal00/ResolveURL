@@ -17,7 +17,7 @@
 """
 
 import re
-from six.moves import urllib_parse
+from six.moves import urllib_parse, urllib_error
 from resolveurl import common
 from resolveurl.lib import helpers
 from resolveurl.resolver import ResolveUrl, ResolverError
@@ -103,12 +103,12 @@ class VoeResolver(ResolveUrl):
     def get_media_url(self, host, media_id, subs=False):
         web_url = self.get_url(host, media_id)
         headers = {'User-Agent': common.RAND_UA}
-        html = self.net.http_GET(web_url, headers=headers).content
+        html = self._get_page(web_url, headers)
         while 'const currentUrl' in html:
             r = re.search(r'''window\.location\.href\s*=\s*'([^']+)''', html)
             if r:
                 web_url = r.group(1)
-                html = self.net.http_GET(web_url, headers=headers).content
+                html = self._get_page(web_url, headers)
             else:
                 break
 
@@ -162,6 +162,21 @@ class VoeResolver(ResolveUrl):
 
     def get_url(self, host, media_id):
         return self._default_get_url(host, media_id, template='https://{host}/e/{media_id}')
+
+    def _get_page(self, url, headers):
+        # Old fronts redirect to the next front, so the chain grows with every domain change.
+        # urllib stops after 10 redirects; carry on from the redirect where it stopped.
+        seen = set()
+        while url not in seen and len(seen) < 10:
+            seen.add(url)
+            try:
+                return self.net.http_GET(url, headers=headers).content
+            except urllib_error.HTTPError as e:
+                location = e.hdrs.get('Location') if e.code in (301, 302, 303, 307, 308) else None
+                if not location:
+                    raise
+                url = urllib_parse.urljoin(e.geturl(), location)
+        raise ResolverError('Too many redirects')
 
     @classmethod
     def get_settings_xml(cls):
