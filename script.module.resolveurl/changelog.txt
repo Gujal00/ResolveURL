@@ -1,20 +1,24 @@
-Version 5.1.214 (Nov 20, 2026)
+Version 5.1.215 (Dec 11, 2026)
 - Code Base Changes:
     - None 
 
 - Resolvers Added:
-    - Highway (Debrid)
+    - arabseed
+    - fourshared
+    - hubu
+    - upbolt
+    - vidhls
 
 - Resolvers Fixed/Updated:
     - abyss
-    - bitchute
+    - anafast
     - byse
-    - lulustream
-    - peestream
-    - rumble
+    - casthq
+    - filelions
+    - sreamix
     - streamwish
-    - torbox
-    - vk
+    - supervideo
+    - vidspeed
     - voe
 
 - Resolvers Removed
