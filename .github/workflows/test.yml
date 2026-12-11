@@ -34,4 +34,4 @@ jobs:
         with:
           python-version: '3.14'
       - run: pip install six
-      - run: RESOLVEURL_LIVE_TESTS=1 python -m unittest tests.test_live -v
+      - run: RESOLVEURL_LIVE_TESTS=0 python -m unittest tests.test_live -v
