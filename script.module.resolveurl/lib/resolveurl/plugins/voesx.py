@@ -60,10 +60,12 @@ class VoeResolver(ResolveUrl):
         'kinoger.ru', 'johnbeyondnation.com', 'jeanprofessorcentral.com', 'juliewomanwish.com',
         'garylargeavailable.com', 'jennifereconomicgive.com', 'pamelachangemission.com',
         'ellenpoliticalfollow.com', 'caseyimpactstation.com', 'matthewhotelscience.com',
-        'jessicachoosemake.com', 'stevenfamilyedge.com', 'tracylocalschool.com', 'eugenemakedraw.com', 'johnfullwonder.com',
-        'katherineschoolphone.com', 'jamesbornmain.com', 'jeremyparticipantanything.com', 'teresapoliticallearn.com', 'megankiddifference.com', 'claireguessthousand.com', 'derricknationtop.com',
-        'jamespatterncamera.com', 'ashleyhardat.com', 'shanelocaldog.com', 'shannoncoldalready.com', 'susanexpectcare.com',
-        'arianathankspecial.com', 'caseyseemavoid.com', 'loritrainingstate.com', 'juliaeachsomeone.com', 'allisonargueworker.com'
+        'jessicachoosemake.com', 'stevenfamilyedge.com', 'tracylocalschool.com', 'eugenemakedraw.com',
+        'katherineschoolphone.com', 'jamesbornmain.com', 'jeremyparticipantanything.com', 'teresapoliticallearn.com',
+        'megankiddifference.com', 'claireguessthousand.com', 'derricknationtop.com', 'johnfullwonder.com',
+        'jamespatterncamera.com', 'ashleyhardat.com', 'shanelocaldog.com', 'shannoncoldalready.com',
+        'arianathankspecial.com', 'caseyseemavoid.com', 'loritrainingstate.com', 'juliaeachsomeone.com',
+        'allisonargueworker.com', 'susanexpectcare.com'
     ]
     domains += ['voeunblock{}.com'.format(x) for x in range(1, 11)]
     pattern = (
@@ -94,8 +96,10 @@ class VoeResolver(ResolveUrl):
         r'jeanprofessorcentral|juliewomanwish|garylargeavailable|jennifereconomicgive|'
         r'pamelachangemission|ellenpoliticalfollow|caseyimpactstation|matthewhotelscience|'
         r'jessicachoosemake|stevenfamilyedge|tracylocalschool|eugenemakedraw|johnfullwonder|'
-        r'katherineschoolphone|jamesbornmain|jeremyparticipantanything|teresapoliticallearn|megankiddifference|claireguessthousand|derricknationtop|'
-        r'jamespatterncamera|ashleyhardat|shanelocaldog|shannoncoldalready|susanexpectcare|arianathankspecial|caseyseemavoid|loritrainingstate|juliaeachsomeone|allisonargueworker|'
+        r'katherineschoolphone|jamesbornmain|jeremyparticipantanything|teresapoliticallearn|'
+        r'megankiddifference|claireguessthousand|derricknationtop|jamespatterncamera|ashleyhardat|'
+        r'shannoncoldalready|susanexpectcare|arianathankspecial|caseyseemavoid|loritrainingstate|'
+        r'allisonargueworker|shanelocaldog|juliaeachsomeone|'
         r'(?:v-?o-?e)?(?:-?un-?bl[o0]?c?k\d{0,2})?(?:-?voe)?)\.(?:sx|com|net|cc|me|ru))/'
         r'(?:e/)?([0-9A-Za-z]+)'
     )

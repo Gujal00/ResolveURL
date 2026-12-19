@@ -40,7 +40,10 @@ class FireStreamResolver(ResolveUrl):
             api_url = self.get_api_url(host, media_id)
             jd = self.net.http_POST(api_url, form_data=pdata, headers=headers, jdata=True).json
             if jd.get('signedVideoUrl'):
-                return jd.get('signedVideoUrl') + helpers.append_headers(headers)
+                str_url = jd.get('signedVideoUrl')
+                if str_url.startswith('/'):
+                    str_url = urllib_parse.urljoin(ref, str_url)
+                return str_url + helpers.append_headers(headers)
 
         raise ResolverError("Unable to locate stream URL.")
 
