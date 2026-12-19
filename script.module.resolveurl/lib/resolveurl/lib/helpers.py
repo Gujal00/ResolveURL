@@ -841,5 +841,5 @@ def b64urlencode(b, strip=False):
 def b64urldecode(t, binary=False):
     if len(t) % 4 != 0:
         t += '=' * (-len(t) % 4)
-    r = base64.urlsafe_b64decode(t)
+    r = base64.urlsafe_b64decode(t if six.PY3 else str(t))
     return r if binary else six.ensure_str(r)

@@ -296,7 +296,7 @@ class ByseResolver(ResolveUrl):
         e = [1779033703, 3144134277, 1013904242, 2773480762]
         be, lt, dr, lr, hr = 512, 511, 2, 2654435761, 2246822519
         for i in t:
-            e[0] = (e[0] + i) & m
+            e[0] = (e[0] + (i if isinstance(i, int) else ord(i))) & m
             e[0] = self.re(e[0], 7)
             self.ye(e)
         for _ in range(8):
