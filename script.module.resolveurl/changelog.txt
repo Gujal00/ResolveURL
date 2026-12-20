@@ -1,24 +1,16 @@
-Version 5.1.215 (Dec 11, 2026)
+Version 5.1.216 (Dec 21, 2026)
 - Code Base Changes:
     - None 
 
 - Resolvers Added:
-    - arabseed
-    - fourshared
-    - hubu
-    - upbolt
-    - vidhls
+    - nupload
 
 - Resolvers Fixed/Updated:
-    - abyss
-    - anafast
     - byse
-    - casthq
-    - filelions
-    - sreamix
-    - streamwish
-    - supervideo
-    - vidspeed
+    - doodstream
+    - firestream
+    - streamix
+    - vidmoly
     - voe
 
 - Resolvers Removed
