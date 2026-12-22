@@ -17,6 +17,7 @@
 """
 
 import re
+from six.moves import urllib_parse
 from resolveurl import common
 from resolveurl.lib import helpers
 from resolveurl.resolver import ResolveUrl, ResolverError
@@ -25,7 +26,7 @@ from resolveurl.resolver import ResolveUrl, ResolverError
 class HubuResolver(ResolveUrl):
     name = 'Hubu'
     domains = ['hubu.cloud']
-    pattern = r'(?://|\.)(hubu\.cloud)/video/embed/([0-9a-f]{32}/[^?#$\s]+)'
+    pattern = r'(?://|\.)(hubu\.cloud)/video/embed/([0-9a-f]{32})'
 
     def get_media_url(self, host, media_id):
         web_url = self.get_url(host, media_id)
@@ -37,8 +38,11 @@ class HubuResolver(ResolveUrl):
         # the embed player carries the mp4 as a plain html5 source with a download token
         r = re.search(r'''<source[^>]+src=["']([^"']+)["'][^>]*type=["']video/mp4''', html)
         if r:
-            return r.group(1).replace('&amp;', '&') + helpers.append_headers(headers)
+            # the path ends in the raw file name, umlauts included
+            source = r.group(1).replace('&amp;', '&').encode('utf-8')
+            return urllib_parse.quote(source, '/:?=&%') + helpers.append_headers(headers)
         raise ResolverError('Video not found')
 
     def get_url(self, host, media_id):
-        return self._default_get_url(host, media_id, template='https://{host}/video/embed/{media_id}')
+        # the page wants a player size after the id, the file name behind it is optional
+        return self._default_get_url(host, media_id, template='https://{host}/video/embed/{media_id}/735x414')
