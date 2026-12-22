@@ -28,7 +28,7 @@ from resolveurl.resolver import ResolveUrl, ResolverError
 class StreamOriginResolver(ResolveUrl):
     name = 'StreamOrigin'
     domains = ['streamorigin.cc', 'embedorigin.cc', 'ano.cx']
-    pattern = r'(?://|\.)((?:stream|embed)origin\.cc|ano\.cx)/e/([0-9a-zA-Z]+(?:\$\$https?://\S+)?)'
+    pattern = r'(?://|\.)((?:(?:embed|stream)origin|ano)\.c[cx])/e/([0-9a-zA-Z]+(?:\$\$https?://\S+)?)'
 
     def get_media_url(self, host, media_id):
         # files can be locked to the site that embeds them, that site comes in as $$<referer>
