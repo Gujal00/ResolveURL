@@ -25,9 +25,9 @@ class LuluStreamResolver(ResolveGeneric):
     domains = [
         'lulustream.com', 'luluvdo.com', 'lulu.st', 'luluvid.com', '732eg54de642sa.sbs',
         'cdn1.site', 'streamhihi.com', 'luluvdoo.com', 'd00ds.site', 'lulust.com', 'luluvido.com',
-        'lplaygo.com'
+        'lplaygo.com', 'luplaylu.com'
     ]
-    pattern = r'(?://|\.)((?:lulu(?:st(?:ream)?|vi*do*)?|732eg54de642sa|cdn1|streamhihi|d00ds|lplaygo)\.(?:com|sbs|si?te?))/(?:e/|d/)?([0-9a-zA-Z]+)'
+    pattern = r'(?://|\.)((?:lulu(?:st(?:ream)?|vi*do*)?|732eg54de642sa|cdn1|streamhihi|d00ds|lplaygo|luplaylu)\.(?:com|sbs|si?te?))/(?:e/|d/)?([0-9a-zA-Z]+)'
 
     def get_media_url(self, host, media_id, subs=False):
         return helpers.get_media_url(
