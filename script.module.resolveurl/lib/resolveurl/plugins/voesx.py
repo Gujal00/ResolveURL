@@ -65,7 +65,7 @@ class VoeResolver(ResolveUrl):
         'megankiddifference.com', 'claireguessthousand.com', 'derricknationtop.com', 'johnfullwonder.com',
         'jamespatterncamera.com', 'ashleyhardat.com', 'shanelocaldog.com', 'shannoncoldalready.com',
         'arianathankspecial.com', 'caseyseemavoid.com', 'loritrainingstate.com', 'juliaeachsomeone.com',
-        'allisonargueworker.com', 'susanexpectcare.com'
+        'allisonargueworker.com', 'susanexpectcare.com', 'brittanytotalunder.com'
     ]
     domains += ['voeunblock{}.com'.format(x) for x in range(1, 11)]
     pattern = (
@@ -99,7 +99,7 @@ class VoeResolver(ResolveUrl):
         r'katherineschoolphone|jamesbornmain|jeremyparticipantanything|teresapoliticallearn|'
         r'megankiddifference|claireguessthousand|derricknationtop|jamespatterncamera|ashleyhardat|'
         r'shannoncoldalready|susanexpectcare|arianathankspecial|caseyseemavoid|loritrainingstate|'
-        r'allisonargueworker|shanelocaldog|juliaeachsomeone|'
+        r'allisonargueworker|shanelocaldog|juliaeachsomeone|brittanytotalunder|'
         r'(?:v-?o-?e)?(?:-?un-?bl[o0]?c?k\d{0,2})?(?:-?voe)?)\.(?:sx|com|net|cc|me|ru))/'
         r'(?:e/)?([0-9A-Za-z]+)'
     )
