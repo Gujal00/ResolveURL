@@ -398,6 +398,7 @@ class Net:
             req.get_method = lambda: method
 
         req.add_header('User-Agent', self._user_agent)
+        req.add_header('Accept', '*/*')
         for key in headers:
             req.add_header(key, headers[key])
         if compression:
