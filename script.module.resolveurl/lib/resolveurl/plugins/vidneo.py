@@ -41,6 +41,10 @@ class VidNeoResolver(ResolveUrl):
                 if src.startswith('/'):
                     src = urllib_parse.urljoin(web_url, src)
                 headers.update({'Referer': web_url})
+                ticket_url = urllib_parse.urljoin(web_url, '/playback-ticket?src=' + urllib_parse.quote(src, safe=''))
+                ticket = self.net.http_GET(ticket_url, headers=headers).json.get('ticket')
+                if ticket:
+                    src += '{0}pt={1}'.format('&' if '?' in src else '?', ticket)
                 src += helpers.append_headers(headers)
                 if subs:
                     subtitles = {}
