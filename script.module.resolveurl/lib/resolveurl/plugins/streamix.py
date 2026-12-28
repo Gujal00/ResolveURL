@@ -33,13 +33,14 @@ class StreamixResolver(ResolveUrl):
         'sufbgao.xyz', 'isbfga.online', 'isbfga.space', 'isbfga.store', 'sufbgao.space', 'bufsao.com',
         'fhjabs.com', 'czzbgnw.com', 'oisauh.com', 'gvfiosuab.co', 'sufgbva.co',
         'gvfiosuab.com', 'pofqwn.com', 'oafsuwb.com', 'goubqq.com', 'giobeqw.com',
-        'goqbiqgfas.com', 'bfgouwq.blog'
+        'goqbiqgfas.com', 'bfgouwq.blog', 'bfgouwq.fit', 'sufgbva.com', 'mxzhxco8dft.com',
+        'vaighqca.com', 'ogbnequ.club', 'ogbnequ.com'
     ]
     pattern = (
         r'(?://|\.)((?:st(?:rea)?mix|vid(?:[wv]?ar|matrix)a*|viewdara|thebesthosterv|kinoger|odysseusa|'
         r'viderea|ougbas|sufbgao|isbfga|bufsao|fhjabs|czzbgnw|oisauh|gvfiosuab|sufgbva|pofqwn|oafsuwb|'
-        r'goubqq|giobeqw|goqbiqgfas|bfgouwq)'
-        r'\.(?:so|io|to|cc|com|co|pw|fit|lol|online|biz|art|site|xyz|space|store|blog))'
+        r'goubqq|giobeqw|goqbiqgfas|bfgouwq|mxzhxco8dft|vaighqca|ogbnequ)'
+        r'\.(?:so|io|to|cc|com|co|pw|fit|lol|online|biz|art|site|xyz|space|store|blog|club))'
         r'/(?:e/|v/)?([0-9a-zA-Z_-]+)'
     )
 
