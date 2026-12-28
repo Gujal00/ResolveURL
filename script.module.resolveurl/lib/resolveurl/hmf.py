@@ -313,13 +313,13 @@ class HostedMediaFile:
                 http_code = resp.getcode()
                 mimetype = resp.info().get('Content-Type')
                 resp.close()
-        except urllib_error.HTTPError as e:
-            if isinstance(e, urllib_error.HTTPError):
-                http_code = e.code
-                if http_code in [403, 405, 472]:
-                    http_code = 200
-            else:
-                http_code = 600
+        # except urllib_error.HTTPError as e:
+        #     if isinstance(e, urllib_error.HTTPError):
+        #         http_code = e.code
+        #         if http_code in [403, 405, 472]:
+        #             http_code = 200
+        #     else:
+        #         http_code = 600
         except urllib_error.URLError as e:
             http_code = 500
             if hasattr(e, 'reason'):
