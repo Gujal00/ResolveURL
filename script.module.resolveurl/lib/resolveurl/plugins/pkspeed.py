@@ -22,8 +22,8 @@ from resolveurl.plugins.__resolve_generic__ import ResolveGeneric
 
 class PKSpeedResolver(ResolveGeneric):
     name = 'PKSpeed'
-    domains = ['pkspeed.net', 'pkembed.com', 'vkplus.net', 'pkembed.online']
-    pattern = r'(?://|\.)((?:pk(?:speed|embed)|vkplus)\.(?:net|com|online))/(?:embed-)?([A-Za-z0-9]+)'
+    domains = ['pkspeed.net', 'pkembed.com', 'vkplus.net', 'pkembed.online', 'pkvideo.link']
+    pattern = r'(?://|\.)((?:pk(?:speed|embed|video)|vkplus)\.(?:net|com|online|link))/(?:embed-)?([A-Za-z0-9]+)'
 
     def get_media_url(self, host, media_id):
         return helpers.get_media_url(
