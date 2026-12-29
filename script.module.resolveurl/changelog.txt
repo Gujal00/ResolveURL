@@ -1,16 +1,25 @@
-Version 5.1.216 (Dec 21, 2026)
+Version 5.1.217 (Dec 29, 2026)
 - Code Base Changes:
-    - None 
+    - Add default Accept header 
 
 - Resolvers Added:
-    - nupload
+    - easysyncr
+    - seen
+    - streamvin
+    - vidalgo
 
 - Resolvers Fixed/Updated:
-    - byse
-    - doodstream
+    - hubu
     - firestream
+    - lulustream
+    - mixdrop
+    - pkspeed
     - streamix
-    - vidmoly
+    - streamorigin
+    - streamwish
+    - vidneo
+    - vidsonic
+    - vimeos
     - voe
 
 - Resolvers Removed
