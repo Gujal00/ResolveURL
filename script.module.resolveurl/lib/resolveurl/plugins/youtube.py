@@ -23,7 +23,7 @@ from resolveurl.lib import kodi
 class YouTubeResolver(ResolveUrl):
     name = 'YouTube'
     domains = ['youtube.com', 'youtu.be', 'youtube-nocookie.com']
-    pattern = r'''(?://|\.)(?:[0-9A-Z-]+\.)?(?:(youtu\.be|youtube(?:-nocookie)?\.com)/?\S*?[^\w\s-])([\w-]{11})(?=[^\w-]|$)(?![?=&+%\w.-]*(?:['"][^<>]*>|</a>))[?=&+%\w.-]*'''
+    pattern = r'''(?://|\.)((?:youtu\.be|youtube(?:-nocookie)?\.com))/(?:watch(?:\?v=)?|embed|video|e|v|live)?/?([-_0-9A-Za-z]{11})'''
 
     def get_media_url(self, host, media_id):
         return 'plugin://plugin.video.youtube/play/?video_id={0}'.format(media_id)
